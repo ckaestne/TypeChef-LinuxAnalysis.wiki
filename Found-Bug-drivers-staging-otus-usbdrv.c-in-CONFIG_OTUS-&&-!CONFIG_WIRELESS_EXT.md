@@ -389,3 +389,7 @@ CONFIG_X86_X2APIC=n
 # __FREE__76=y
 # __FREE__83=y
 ```
+
+
+
+The otus driver was removed in Linux commit cff55f50b882b197a52c4cf0108a43c615d1fdba on Oct 1 2010
