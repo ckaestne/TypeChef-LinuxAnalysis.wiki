@@ -1,0 +1,1 @@
+* `cx23885_input_rx_work_handler` imported and exported with different signatures, not detected by linker and not problematic in practice: `drivers/media/video/cx23885/cx23885-input` and `drivers/media/video/cx23885/cx23885-ir`
