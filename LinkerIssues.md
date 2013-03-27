@@ -56,15 +56,7 @@ composing
 	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192SU		at l/drivers/staging/rtl8192su/r8192S_Efuse:0:0
 ```
 
-```
-** processing drivers/mtd/devices **
-parsing13 files
-composing
- * doc_erase when !CONFIG_MTD | CONFIG_MTD & !CONFIG_MTD_DOC2001 | CONFIG_MTD & CONFIG_MTD_DOC2001 & !CONFIG_MTD_DOC2001PLUS
-	doc_erase: (*struct mtd_info, *struct erase_info) => signed int		if CONFIG_MTD & CONFIG_MTD_DOC2001		at l/drivers/mtd/devices/doc2001:0:0
-	doc_erase: (*struct mtd_info, *struct erase_info) => signed int		if CONFIG_MTD & CONFIG_MTD_DOC2001PLUS		at l/drivers/mtd/devices/doc2001plus:0:0
-total composition time: 199
-```
+
 
 ```
 ** processing drivers/staging/hv **
@@ -279,4 +271,15 @@ composing
 	mach_reboot_fixups: (void) => void		if True		at l/arch/x86/kernel/reboot:0:0
 	mach_reboot_fixups: (void) => void		if CONFIG_X86_REBOOTFIXUPS		at l/arch/x86/kernel/reboot_fixups_32:0:0
 total composition time: 328
+```
+
+there is first a static prototype declaration and subsequently a nonstatic function definition. apparently the static from the prototype has an effect on the actual function, so the function is not exported. (**TypeChef bug**)
+```
+** processing drivers/mtd/devices **
+parsing13 files
+composing
+ * doc_erase when !CONFIG_MTD | CONFIG_MTD & !CONFIG_MTD_DOC2001 | CONFIG_MTD & CONFIG_MTD_DOC2001 & !CONFIG_MTD_DOC2001PLUS
+	doc_erase: (*struct mtd_info, *struct erase_info) => signed int		if CONFIG_MTD & CONFIG_MTD_DOC2001		at l/drivers/mtd/devices/doc2001:0:0
+	doc_erase: (*struct mtd_info, *struct erase_info) => signed int		if CONFIG_MTD & CONFIG_MTD_DOC2001PLUS		at l/drivers/mtd/devices/doc2001plus:0:0
+total composition time: 199
 ```
