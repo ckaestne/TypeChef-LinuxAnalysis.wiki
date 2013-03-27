@@ -45,15 +45,7 @@ total composition time: 327
 
 
 
-```
-** processing arch/x86/kernel **
-parsing76 files
-composing
- * mach_reboot_fixups when !CONFIG_X86_REBOOTFIXUPS
-	mach_reboot_fixups: (void) => void		if True		at l/arch/x86/kernel/reboot:0:0
-	mach_reboot_fixups: (void) => void		if CONFIG_X86_REBOOTFIXUPS		at l/arch/x86/kernel/reboot_fixups_32:0:0
-total composition time: 328
-```
+
 
 ```
 ** processing drivers/staging/rtl8192su **
@@ -264,7 +256,7 @@ total composition time: 505
 
 
 
-parameter inferred as method (**BUG**):
+parameter inferred as method (**BUG in TypeChef**):
 ```
 ** processing mm **
 parsing61 files
@@ -276,4 +268,15 @@ composing
 	end_io: (*struct bio, signed int) => void		if CONFIG_BLOCK & CONFIG_SWAP		at l/mm/page_io:0:0
 	end_io: (*struct kiocb, signed long long, signed int, *void) => void		if CONFIG_X86_32 & CONFIG_BLOCK		at l/mm/readahead:0:0, l/mm/shmem:0:0
 total composition time: 940
+```
+
+weak export, not implemented yet  (**BUG in TypeChef**, see bug #17):
+```
+** processing arch/x86/kernel **
+parsing76 files
+composing
+ * mach_reboot_fixups when !CONFIG_X86_REBOOTFIXUPS
+	mach_reboot_fixups: (void) => void		if True		at l/arch/x86/kernel/reboot:0:0
+	mach_reboot_fixups: (void) => void		if CONFIG_X86_REBOOTFIXUPS		at l/arch/x86/kernel/reboot_fixups_32:0:0
+total composition time: 328
 ```
