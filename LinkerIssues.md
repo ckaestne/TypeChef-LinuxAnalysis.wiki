@@ -659,3 +659,13 @@ composing
 	__exofs_wait_obj_created: (*struct exofs_i_info) => signed int		if CONFIG_EXOFS_FS		at l/fs/exofs/dir:0:0
 	__exofs_wait_obj_created: (*struct exofs_i_info) => signed int		if CONFIG_EXOFS_FS		at l/fs/exofs/inode:0:0
 ```
+
+need to investigate:
+```
+** processing drivers/media/radio/si470x **
+parsing3 files
+composing
+ * si470x_get_register when !CONFIG_VIDEO_DEV | CONFIG_VIDEO_DEV & !CONFIG_RADIO_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & !CONFIG_USB_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X & !CONFIG_I2C_SI470X
+	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_I2C_SI470X		at l/drivers/media/radio/si470x/radio-si470x-i2c:0:0
+	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X		at l/drivers/media/radio/si470x/radio-si470x-usb:0:0
+```
