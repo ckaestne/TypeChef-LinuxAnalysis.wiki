@@ -8,24 +8,12 @@
 
 
 
-need to investigate:
-
-
-
-need to investigate:
+#need to investigate
 
 
 
 
 
-```
-** processing drivers/staging/rtl8187se **
-parsing6 files
-composing
- * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_R8187SE
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/r8180_core:0:0
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/r8180_dm:0:0
-```
 
 ```
 ** processing arch/x86/xen **
@@ -38,30 +26,8 @@ total composition time: 213
 ```
 
 
-```
-** processing drivers/staging/rtl8192u **
-parsing9 files
-composing
- * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RTL8192U
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192U		at l/drivers/staging/rtl8192u/r8180_93cx6:0:0
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192U		at l/drivers/staging/rtl8192u/r8190_rtl8256:0:0
-```
 
-```
-** processing drivers/isdn/hardware/eicon **
-parsing29 files
-composing
- * DIVA_DIDD_Read when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_CAPI_EICON | CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_DIVACAPI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI & !CONFIG_ISDN_DIVAS
-	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
-	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS		at l/drivers/isdn/hardware/eicon/dadapter:0:0
- * DIVA_DIDD_Read when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_CAPI_EICON | CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_DIVACAPI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI & !CONFIG_ISDN_DIVAS
-	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
-	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS		at l/drivers/isdn/hardware/eicon/diva_didd:0:0, l/drivers/isdn/hardware/eicon/divasfunc:0:0
- * DIVA_DIDD_Read when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_CAPI_EICON | CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_DIVACAPI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI & !CONFIG_ISDN_DIVAS_MAINT & !CONFIG_ISDN_DIVAS_USERIDI
-	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
-	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_MAINT & CONFIG_ISDN_DIVAS_USERIDI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_MAINT		at l/drivers/isdn/hardware/eicon/idifunc:0:0, l/drivers/isdn/hardware/eicon/mntfunc:0:0
-total composition time: 505
-```
+
 
 ```
 ** processing drivers/acpi **
@@ -207,6 +173,25 @@ composing
 	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/ieee80211/ieee80211_crypt:0:0
 ```
 
+
+```
+** processing drivers/staging/rtl8192u **
+parsing9 files
+composing
+ * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RTL8192U
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192U		at l/drivers/staging/rtl8192u/r8180_93cx6:0:0
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192U		at l/drivers/staging/rtl8192u/r8190_rtl8256:0:0
+```
+
+```
+** processing drivers/staging/rtl8187se **
+parsing6 files
+composing
+ * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_R8187SE
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/r8180_core:0:0
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/r8180_dm:0:0
+```
+
 ## not actual problems:
 
 mismatching types, not a problem in practice
@@ -267,4 +252,19 @@ composing
 	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1500:0:0
 ```
 
-
+signatures are actually compatible enough (need to normalize?)
+```
+** processing drivers/isdn/hardware/eicon **
+parsing29 files
+composing
+ * DIVA_DIDD_Read when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_CAPI_EICON | CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_DIVACAPI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI & !CONFIG_ISDN_DIVAS
+	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
+	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS		at l/drivers/isdn/hardware/eicon/dadapter:0:0
+ * DIVA_DIDD_Read when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_CAPI_EICON | CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_DIVACAPI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI & !CONFIG_ISDN_DIVAS
+	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
+	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS		at l/drivers/isdn/hardware/eicon/diva_didd:0:0, l/drivers/isdn/hardware/eicon/divasfunc:0:0
+ * DIVA_DIDD_Read when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_CAPI_EICON | CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_DIVACAPI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI & !CONFIG_ISDN_DIVAS_MAINT & !CONFIG_ISDN_DIVAS_USERIDI
+	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
+	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_MAINT & CONFIG_ISDN_DIVAS_USERIDI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_MAINT		at l/drivers/isdn/hardware/eicon/idifunc:0:0, l/drivers/isdn/hardware/eicon/mntfunc:0:0
+total composition time: 505
+```
