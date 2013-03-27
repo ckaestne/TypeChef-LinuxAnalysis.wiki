@@ -2,21 +2,9 @@
 
 
 
-two drivers export the same method (**confirmed**):
-```
-MlmeThread when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RT2870 | CONFIG_STAGING & CONFIG_RT2870 & !CONFIG_VT6655
-	MlmeThread: (*void) => signed int		if CONFIG_STAGING & CONFIG_RT2870		at l/drivers/staging/rt2870/usb_main_dev:0:0
-	MlmeThread: (*void) => signed int		if CONFIG_STAGING & CONFIG_VT6655		at l/drivers/staging/vt6655/device_main:0:0
-```
 
-```
-** processing drivers/video/sis **
-parsing5 files
-composing
- * SiS_SetCH70xxANDOR when !CONFIG_FB_SIS
-	SiS_SetCH70xxANDOR: (*struct SiS_Private, unsigned short, unsigned char, unsigned short) => void		if CONFIG_FB_SIS		at l/drivers/video/sis/init301:0:0
-	SiS_SetCH70xxANDOR: (*struct SiS_Private, unsigned short, unsigned char, unsigned char) => void		if CONFIG_FB_SIS		at l/drivers/video/sis/sis_main:0:0
-```
+
+
 
 ```
 ** processing drivers/staging/rtl8192e **
@@ -868,4 +856,28 @@ composing
  * usb_find_endpoint when !CONFIG_USB_GADGET | CONFIG_USB_GADGET & !CONFIG_USB_AUDIO | CONFIG_USB_GADGET & CONFIG_USB_AUDIO & !CONFIG_USB_CDC_COMPOSITE
 	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_AUDIO		at l/drivers/usb/gadget/audio:0:0
 	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_CDC_COMPOSITE		at l/drivers/usb/gadget/cdc2:0:0
+```
+
+
+
+## confirmed bugs:
+
+two drivers export the same method (**confirmed**):
+```
+MlmeThread when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RT2870 | CONFIG_STAGING & CONFIG_RT2870 & !CONFIG_VT6655
+	MlmeThread: (*void) => signed int		if CONFIG_STAGING & CONFIG_RT2870		at l/drivers/staging/rt2870/usb_main_dev:0:0
+	MlmeThread: (*void) => signed int		if CONFIG_STAGING & CONFIG_VT6655		at l/drivers/staging/vt6655/device_main:0:0
+```
+
+
+## not actual problems:
+
+mismatching types, not a problem in practice
+```
+** processing drivers/video/sis **
+parsing5 files
+composing
+ * SiS_SetCH70xxANDOR when !CONFIG_FB_SIS
+	SiS_SetCH70xxANDOR: (*struct SiS_Private, unsigned short, unsigned char, unsigned short) => void		if CONFIG_FB_SIS		at l/drivers/video/sis/init301:0:0
+	SiS_SetCH70xxANDOR: (*struct SiS_Private, unsigned short, unsigned char, unsigned char) => void		if CONFIG_FB_SIS		at l/drivers/video/sis/sis_main:0:0
 ```
