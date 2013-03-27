@@ -11,6 +11,7 @@ MlmeThread when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RT2870 | CONFIG_STAGI
 
 
 need to investigate:
+```
 ** processing drivers/staging/vt6656 **
 parsing
 33 files
