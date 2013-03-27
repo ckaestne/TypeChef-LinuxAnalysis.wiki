@@ -55,18 +55,7 @@ composing
 total composition time: 327
 ```
 
-```
-** processing mm **
-parsing61 files
-composing
- * end_io when !CONFIG_X86_32 & !CONFIG_BLOCK | !CONFIG_X86_32 & CONFIG_BLOCK & !CONFIG_SWAP | CONFIG_X86_32
-	end_io: (*struct bio, signed int) => void		if CONFIG_BLOCK & CONFIG_SWAP		at l/mm/page_io:0:0
-	end_io: (*struct kiocb, signed long long, signed long, *void) => void		if !CONFIG_X86_32 & CONFIG_BLOCK		at l/mm/readahead:0:0, l/mm/shmem:0:0
- * end_io when !CONFIG_X86_32 | CONFIG_X86_32 & !CONFIG_BLOCK | CONFIG_X86_32 & CONFIG_BLOCK & !CONFIG_SWAP
-	end_io: (*struct bio, signed int) => void		if CONFIG_BLOCK & CONFIG_SWAP		at l/mm/page_io:0:0
-	end_io: (*struct kiocb, signed long long, signed int, *void) => void		if CONFIG_X86_32 & CONFIG_BLOCK		at l/mm/readahead:0:0, l/mm/shmem:0:0
-total composition time: 940
-```
+
 
 ```
 ** processing arch/x86/kernel **
@@ -267,4 +256,20 @@ composing
 	DIVA_DIDD_Read: (*struct {Map()}, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_DIVACAPI		at l/drivers/isdn/hardware/eicon/capifunc:0:0
 	DIVA_DIDD_Read: (*void, signed int) => void		if CONFIG_ISDN & CONFIG_CAPI_EICON & !CONFIG_ISDN_DIVAS_MAINT & CONFIG_ISDN_DIVAS_USERIDI | CONFIG_ISDN & CONFIG_CAPI_EICON & CONFIG_ISDN_DIVAS_MAINT		at l/drivers/isdn/hardware/eicon/idifunc:0:0, l/drivers/isdn/hardware/eicon/mntfunc:0:0
 total composition time: 505
+```
+
+
+
+parameter inferred as method (**BUG**):
+```
+** processing mm **
+parsing61 files
+composing
+ * end_io when !CONFIG_X86_32 & !CONFIG_BLOCK | !CONFIG_X86_32 & CONFIG_BLOCK & !CONFIG_SWAP | CONFIG_X86_32
+	end_io: (*struct bio, signed int) => void		if CONFIG_BLOCK & CONFIG_SWAP		at l/mm/page_io:0:0
+	end_io: (*struct kiocb, signed long long, signed long, *void) => void		if !CONFIG_X86_32 & CONFIG_BLOCK		at l/mm/readahead:0:0, l/mm/shmem:0:0
+ * end_io when !CONFIG_X86_32 | CONFIG_X86_32 & !CONFIG_BLOCK | CONFIG_X86_32 & CONFIG_BLOCK & !CONFIG_SWAP
+	end_io: (*struct bio, signed int) => void		if CONFIG_BLOCK & CONFIG_SWAP		at l/mm/page_io:0:0
+	end_io: (*struct kiocb, signed long long, signed int, *void) => void		if CONFIG_X86_32 & CONFIG_BLOCK		at l/mm/readahead:0:0, l/mm/shmem:0:0
+total composition time: 940
 ```
