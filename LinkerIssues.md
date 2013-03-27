@@ -15,14 +15,7 @@ need to investigate:
 need to investigate:
 
 
-```
-** processing drivers/staging/comedi/drivers **
-parsing119 files
-composing
- * v_EepromCs76Read when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_COMEDI | CONFIG_STAGING & CONFIG_COMEDI & !CONFIG_COMEDI_PCI_DRIVERS
-	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1032:0:0
-	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1500:0:0
-```
+
 
 ```
 ** processing drivers/isdn/capi **
@@ -257,4 +250,15 @@ composing
  * si470x_get_register when !CONFIG_VIDEO_DEV | CONFIG_VIDEO_DEV & !CONFIG_RADIO_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & !CONFIG_USB_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X & !CONFIG_I2C_SI470X
 	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_I2C_SI470X		at l/drivers/media/radio/si470x/radio-si470x-i2c:0:0
 	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X		at l/drivers/media/radio/si470x/radio-si470x-usb:0:0
+```
+
+
+feature model extraction problem (?): CONFIG_COMEDI can only be selected as module
+```
+** processing drivers/staging/comedi/drivers **
+parsing119 files
+composing
+ * v_EepromCs76Read when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_COMEDI | CONFIG_STAGING & CONFIG_COMEDI & !CONFIG_COMEDI_PCI_DRIVERS
+	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1032:0:0
+	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1500:0:0
 ```
