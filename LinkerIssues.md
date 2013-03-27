@@ -6,32 +6,6 @@
 
 
 
-```
-** processing drivers/staging/rtl8192e **
-parsing8 files
-composing
- * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RTL8192E
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192E		at l/drivers/staging/rtl8192e/r8180_93cx6:0:0
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192E		at l/drivers/staging/rtl8192e/r8190_rtl8256:0:0
-```
-
-```
-** processing drivers/usb/host **
-parsing20 files
-composing
- * xhci_register_pci when !CONFIG_PCI | CONFIG_PCI & !CONFIG_USB_FHCI_HCD & !CONFIG_USB_XHCI_HCD | CONFIG_PCI & CONFIG_USB_FHCI_HCD
-	xhci_register_pci: (void) => signed int		if CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-hcd:0:0
-	xhci_register_pci: () => signed int		if !CONFIG_PCI & CONFIG_USB & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD | CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-pci:0:0
-```
-
-```
-** processing drivers/staging/rtl8187se/ieee80211 **
-parsing11 files
-composing
- * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_R8187SE
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/ieee80211/dot11d:0:0
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/ieee80211/ieee80211_crypt:0:0
-```
 
 
 need to investigate:
@@ -870,6 +844,27 @@ MlmeThread when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RT2870 | CONFIG_STAGI
 ```
 
 
+## extern inline (rerun)
+
+
+```
+** processing drivers/staging/rtl8192e **
+parsing8 files
+composing
+ * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RTL8192E
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192E		at l/drivers/staging/rtl8192e/r8180_93cx6:0:0
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192E		at l/drivers/staging/rtl8192e/r8190_rtl8256:0:0
+```
+
+```
+** processing drivers/staging/rtl8187se/ieee80211 **
+parsing11 files
+composing
+ * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_R8187SE
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/ieee80211/dot11d:0:0
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_R8187SE		at l/drivers/staging/rtl8187se/ieee80211/ieee80211_crypt:0:0
+```
+
 ## not actual problems:
 
 mismatching types, not a problem in practice
@@ -880,4 +875,15 @@ composing
  * SiS_SetCH70xxANDOR when !CONFIG_FB_SIS
 	SiS_SetCH70xxANDOR: (*struct SiS_Private, unsigned short, unsigned char, unsigned short) => void		if CONFIG_FB_SIS		at l/drivers/video/sis/init301:0:0
 	SiS_SetCH70xxANDOR: (*struct SiS_Private, unsigned short, unsigned char, unsigned char) => void		if CONFIG_FB_SIS		at l/drivers/video/sis/sis_main:0:0
+```
+
+
+looks like incompatible types, but actually they should be considered compatable, void parameter should be filtered
+```
+** processing drivers/usb/host **
+parsing20 files
+composing
+ * xhci_register_pci when !CONFIG_PCI | CONFIG_PCI & !CONFIG_USB_FHCI_HCD & !CONFIG_USB_XHCI_HCD | CONFIG_PCI & CONFIG_USB_FHCI_HCD
+	xhci_register_pci: (void) => signed int		if CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-hcd:0:0
+	xhci_register_pci: () => signed int		if !CONFIG_PCI & CONFIG_USB & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD | CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-pci:0:0
 ```
