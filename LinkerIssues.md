@@ -2,17 +2,7 @@
 
 
 
-
-
-
-
-
-
 #need to investigate
-
-
-
-
 
 
 ```
@@ -28,33 +18,6 @@ total composition time: 213
 
 
 
-
-
-```
-** processing drivers/staging/pohmelfs **
-parsing9 files
-composing
- * pin_inotify_watch when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_INOTIFY & !CONFIG_POHMELFS | CONFIG_STAGING & CONFIG_INOTIFY
-	pin_inotify_watch: (*struct inotify_watch) => signed int		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/lock:0:0
-	pin_inotify_watch: (*struct inotify_watch) => signed int		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/net:0:0
- * unpin_inotify_watch when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_INOTIFY & !CONFIG_POHMELFS | CONFIG_STAGING & CONFIG_INOTIFY
-	unpin_inotify_watch: (*struct inotify_watch) => void		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/lock:0:0
-	unpin_inotify_watch: (*struct inotify_watch) => void		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/net:0:0
-total composition time: 327
-```
-
-
-
-
-
-```
-** processing drivers/staging/rtl8192su **
-parsing12 files
-composing
- * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RTL8192SU
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192SU		at l/drivers/staging/rtl8192su/r8180_93cx6:0:0
-	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192SU		at l/drivers/staging/rtl8192su/r8192S_Efuse:0:0
-```
 
 
 
@@ -113,6 +76,34 @@ total composition time: 476
 
 
 ## extern inline (rerun)
+
+
+
+```
+** processing drivers/staging/pohmelfs **
+parsing9 files
+composing
+ * pin_inotify_watch when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_INOTIFY & !CONFIG_POHMELFS | CONFIG_STAGING & CONFIG_INOTIFY
+	pin_inotify_watch: (*struct inotify_watch) => signed int		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/lock:0:0
+	pin_inotify_watch: (*struct inotify_watch) => signed int		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/net:0:0
+ * unpin_inotify_watch when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_INOTIFY & !CONFIG_POHMELFS | CONFIG_STAGING & CONFIG_INOTIFY
+	unpin_inotify_watch: (*struct inotify_watch) => void		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/lock:0:0
+	unpin_inotify_watch: (*struct inotify_watch) => void		if CONFIG_STAGING & !CONFIG_INOTIFY & CONFIG_POHMELFS		at l/drivers/staging/pohmelfs/net:0:0
+total composition time: 327
+```
+
+
+
+
+
+```
+** processing drivers/staging/rtl8192su **
+parsing12 files
+composing
+ * ieee80211_is_valid_mode when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_RTL8192SU
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192SU		at l/drivers/staging/rtl8192su/r8180_93cx6:0:0
+	ieee80211_is_valid_mode: (*struct ieee80211_device, signed int) => signed int		if CONFIG_STAGING & CONFIG_RTL8192SU		at l/drivers/staging/rtl8192su/r8192S_Efuse:0:0
+```
 
 
 ```
