@@ -58,15 +58,6 @@ composing
 
 
 
-```
-** processing drivers/staging/hv **
-parsing16 files
-composing
- * StorVscInitialize when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_HYPERV | CONFIG_STAGING & CONFIG_HYPERV & !CONFIG_HYPERV_BLOCK | CONFIG_STAGING & CONFIG_HYPERV & CONFIG_HYPERV_BLOCK & !CONFIG_HYPERV_STORAGE
-	StorVscInitialize: (*struct hv_driver) => signed int		if CONFIG_STAGING & CONFIG_HYPERV & CONFIG_HYPERV_BLOCK		at l/drivers/staging/hv/BlkVsc:0:0
-	StorVscInitialize: (*struct hv_driver) => signed int		if CONFIG_STAGING & CONFIG_HYPERV & CONFIG_HYPERV_STORAGE		at l/drivers/staging/hv/StorVsc:0:0
-total composition time: 180
-```
 
 
 
@@ -77,15 +68,7 @@ total composition time: 180
 
 
 
-confirmed feature model extraction problem
-```
-** processing drivers/usb/gadget **
-parsing19 files
-composing
- * usb_find_endpoint when !CONFIG_USB_GADGET | CONFIG_USB_GADGET & !CONFIG_USB_AUDIO | CONFIG_USB_GADGET & CONFIG_USB_AUDIO & !CONFIG_USB_CDC_COMPOSITE
-	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_AUDIO		at l/drivers/usb/gadget/audio:0:0
-	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_CDC_COMPOSITE		at l/drivers/usb/gadget/cdc2:0:0
-```
+
 
 
 
@@ -282,4 +265,27 @@ composing
 	doc_erase: (*struct mtd_info, *struct erase_info) => signed int		if CONFIG_MTD & CONFIG_MTD_DOC2001		at l/drivers/mtd/devices/doc2001:0:0
 	doc_erase: (*struct mtd_info, *struct erase_info) => signed int		if CONFIG_MTD & CONFIG_MTD_DOC2001PLUS		at l/drivers/mtd/devices/doc2001plus:0:0
 total composition time: 199
+```
+
+can only be selected as modules, thus it's a *feature-model-extraction problem*
+```
+** processing drivers/staging/hv **
+parsing16 files
+composing
+ * StorVscInitialize when !CONFIG_STAGING | CONFIG_STAGING & !CONFIG_HYPERV | CONFIG_STAGING & CONFIG_HYPERV & !CONFIG_HYPERV_BLOCK | CONFIG_STAGING & CONFIG_HYPERV & CONFIG_HYPERV_BLOCK & !CONFIG_HYPERV_STORAGE
+	StorVscInitialize: (*struct hv_driver) => signed int		if CONFIG_STAGING & CONFIG_HYPERV & CONFIG_HYPERV_BLOCK		at l/drivers/staging/hv/BlkVsc:0:0
+	StorVscInitialize: (*struct hv_driver) => signed int		if CONFIG_STAGING & CONFIG_HYPERV & CONFIG_HYPERV_STORAGE		at l/drivers/staging/hv/StorVsc:0:0
+total composition time: 180
+```
+
+
+
+confirmed feature model extraction problem
+```
+** processing drivers/usb/gadget **
+parsing19 files
+composing
+ * usb_find_endpoint when !CONFIG_USB_GADGET | CONFIG_USB_GADGET & !CONFIG_USB_AUDIO | CONFIG_USB_GADGET & CONFIG_USB_AUDIO & !CONFIG_USB_CDC_COMPOSITE
+	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_AUDIO		at l/drivers/usb/gadget/audio:0:0
+	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_CDC_COMPOSITE		at l/drivers/usb/gadget/cdc2:0:0
 ```
