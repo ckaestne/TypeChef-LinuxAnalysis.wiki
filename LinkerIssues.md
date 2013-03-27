@@ -13,14 +13,7 @@ need to investigate:
 
 
 need to investigate:
-```
-** processing drivers/media/radio/si470x **
-parsing3 files
-composing
- * si470x_get_register when !CONFIG_VIDEO_DEV | CONFIG_VIDEO_DEV & !CONFIG_RADIO_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & !CONFIG_USB_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X & !CONFIG_I2C_SI470X
-	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_I2C_SI470X		at l/drivers/media/radio/si470x/radio-si470x-i2c:0:0
-	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X		at l/drivers/media/radio/si470x/radio-si470x-usb:0:0
-```
+
 
 ```
 ** processing drivers/staging/comedi/drivers **
@@ -256,3 +249,12 @@ composing
 	xhci_register_pci: () => signed int		if !CONFIG_PCI & CONFIG_USB & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD | CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-pci:0:0
 ```
 
+feature model extraction problem (CONFIG_I2C_SI470X and CONFIG_USB_SI470X may not be both selected; CONFIG_I2C_SI470X_MODULE and CONFIG_USB_SI470X_MODULE may though) :
+```
+** processing drivers/media/radio/si470x **
+parsing3 files
+composing
+ * si470x_get_register when !CONFIG_VIDEO_DEV | CONFIG_VIDEO_DEV & !CONFIG_RADIO_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & !CONFIG_USB_SI470X | CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X & !CONFIG_I2C_SI470X
+	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_I2C_SI470X		at l/drivers/media/radio/si470x/radio-si470x-i2c:0:0
+	si470x_get_register: (*struct si470x_device, signed int) => signed int		if CONFIG_VIDEO_DEV & CONFIG_RADIO_SI470X & CONFIG_USB_SI470X		at l/drivers/media/radio/si470x/radio-si470x-usb:0:0
+```
