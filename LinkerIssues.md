@@ -633,7 +633,7 @@ total composition time: 105
 ```
 
 
-need to investigate:
+need to investigate, possibly just name capture of dir.interface:
 ```
 ** processing fs/affs **
 parsing
@@ -648,4 +648,14 @@ composing
  * affs_file_fsync when !CONFIG_AFFS_FS
 	affs_file_fsync: (*struct file, *struct dentry, signed int) => signed int		if CONFIG_AFFS_FS		at l/fs/affs/dir:0:0
 	affs_file_fsync: (*struct file, *struct dentry, signed int) => signed int		if CONFIG_AFFS_FS		at l/fs/affs/file:0:0
+```
+also
+```
+** processing fs/exofs **
+parsing
+7 files
+composing
+ * __exofs_wait_obj_created when !CONFIG_EXOFS_FS
+	__exofs_wait_obj_created: (*struct exofs_i_info) => signed int		if CONFIG_EXOFS_FS		at l/fs/exofs/dir:0:0
+	__exofs_wait_obj_created: (*struct exofs_i_info) => signed int		if CONFIG_EXOFS_FS		at l/fs/exofs/inode:0:0
 ```
