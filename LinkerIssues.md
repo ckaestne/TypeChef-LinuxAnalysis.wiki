@@ -17,18 +17,6 @@ need to investigate:
 
 
 
-```
-** processing drivers/isdn/capi **
-parsing7 files
-composing
- * capi20_get_manufacturer when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_ISDN_CAPI | CONFIG_ISDN & CONFIG_ISDN_CAPI & !CONFIG_ISDN_CAPI_CAPI20 & !CONFIG_ISDN_CAPI_CAPIDRV
-	capi20_get_manufacturer: (unsigned int, unsigned char[]) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI & !CONFIG_ISDN_CAPI_CAPI20 & CONFIG_ISDN_CAPI_CAPIDRV | CONFIG_ISDN & CONFIG_ISDN_CAPI & CONFIG_ISDN_CAPI_CAPI20		at l/drivers/isdn/capi/capi:0:0, l/drivers/isdn/capi/capidrv:0:0
-	capi20_get_manufacturer: (unsigned int, *unsigned char) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI		at l/drivers/isdn/capi/kcapi:0:0
- * capi20_get_serial when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_ISDN_CAPI | CONFIG_ISDN & CONFIG_ISDN_CAPI & !CONFIG_ISDN_CAPI_CAPI20
-	capi20_get_serial: (unsigned int, unsigned char[]) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI & CONFIG_ISDN_CAPI_CAPI20		at l/drivers/isdn/capi/capi:0:0
-	capi20_get_serial: (unsigned int, *unsigned char) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI		at l/drivers/isdn/capi/kcapi:0:0
-total composition time: 282
-```
 
 ```
 ** processing drivers/staging/rtl8187se **
@@ -232,7 +220,7 @@ composing
 ```
 
 
-looks like incompatible types, but actually they should be considered compatable, void parameter should be filtered
+looks like incompatible types, but actually they should be considered compatable, void parameter should be filtered (need to normalize signatures)
 ```
 ** processing drivers/usb/host **
 parsing20 files
@@ -241,6 +229,22 @@ composing
 	xhci_register_pci: (void) => signed int		if CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-hcd:0:0
 	xhci_register_pci: () => signed int		if !CONFIG_PCI & CONFIG_USB & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD | CONFIG_PCI & !CONFIG_USB_FHCI_HCD & CONFIG_USB_XHCI_HCD		at l/drivers/usb/host/xhci-pci:0:0
 ```
+
+need to normalize signatures, are actually equivalent:
+```
+** processing drivers/isdn/capi **
+parsing7 files
+composing
+ * capi20_get_manufacturer when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_ISDN_CAPI | CONFIG_ISDN & CONFIG_ISDN_CAPI & !CONFIG_ISDN_CAPI_CAPI20 & !CONFIG_ISDN_CAPI_CAPIDRV
+	capi20_get_manufacturer: (unsigned int, unsigned char[]) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI & !CONFIG_ISDN_CAPI_CAPI20 & CONFIG_ISDN_CAPI_CAPIDRV | CONFIG_ISDN & CONFIG_ISDN_CAPI & CONFIG_ISDN_CAPI_CAPI20		at l/drivers/isdn/capi/capi:0:0, l/drivers/isdn/capi/capidrv:0:0
+	capi20_get_manufacturer: (unsigned int, *unsigned char) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI		at l/drivers/isdn/capi/kcapi:0:0
+ * capi20_get_serial when !CONFIG_ISDN | CONFIG_ISDN & !CONFIG_ISDN_CAPI | CONFIG_ISDN & CONFIG_ISDN_CAPI & !CONFIG_ISDN_CAPI_CAPI20
+	capi20_get_serial: (unsigned int, unsigned char[]) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI & CONFIG_ISDN_CAPI_CAPI20		at l/drivers/isdn/capi/capi:0:0
+	capi20_get_serial: (unsigned int, *unsigned char) => unsigned short		if CONFIG_ISDN & CONFIG_ISDN_CAPI		at l/drivers/isdn/capi/kcapi:0:0
+total composition time: 282
+```
+
+
 
 feature model extraction problem (CONFIG_I2C_SI470X and CONFIG_USB_SI470X may not be both selected; CONFIG_I2C_SI470X_MODULE and CONFIG_USB_SI470X_MODULE may though) :
 ```
@@ -262,3 +266,5 @@ composing
 	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1032:0:0
 	v_EepromCs76Read: (unsigned int, unsigned short, *unsigned short) => void		if CONFIG_STAGING & CONFIG_COMEDI & CONFIG_COMEDI_PCI_DRIVERS		at l/drivers/staging/comedi/drivers/addi_apci_1500:0:0
 ```
+
+
