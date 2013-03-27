@@ -29,18 +29,6 @@ total composition time: 213
 
 
 
-```
-** processing drivers/acpi **
-parsing44 files
-composing
- * acpi_unlock_ac_dir when !CONFIG_ACPI | CONFIG_ACPI & !CONFIG_ACPI_AC | CONFIG_ACPI & CONFIG_ACPI_AC & !CONFIG_ACPI_PROCFS_POWER
-	acpi_unlock_ac_dir: (*struct proc_dir_entry) => *void		if CONFIG_ACPI & CONFIG_ACPI_AC & CONFIG_ACPI_PROCFS_POWER		at l/drivers/acpi/ac:0:0
-	acpi_unlock_ac_dir: (*struct proc_dir_entry) => void		if CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER		at l/drivers/acpi/cm_sbs:0:0
- * acpi_unlock_battery_dir when !CONFIG_ACPI | CONFIG_ACPI & !CONFIG_ACPI_PROCFS_POWER | CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER & !CONFIG_ACPI_BATTERY
-	acpi_unlock_battery_dir: (*struct proc_dir_entry) => *void		if CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER & CONFIG_ACPI_BATTERY		at l/drivers/acpi/battery:0:0
-	acpi_unlock_battery_dir: (*struct proc_dir_entry) => void		if CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER		at l/drivers/acpi/cm_sbs:0:0
-total composition time: 476
-```
 
 ```
 ** processing drivers/staging/pohmelfs **
@@ -140,6 +128,22 @@ total composition time: 105
 	PSvEnablePowerSaving: (*void, unsigned short) => void		if CONFIG_STAGING & CONFIG_VT6655		at l/drivers/staging/vt6655/power:0:0
 	PSvEnablePowerSaving: (*void, unsigned short) => void		if CONFIG_STAGING & CONFIG_VT6656		at l/drivers/staging/vt6656/power:0:0
 ```
+
+
+incompatable type signatures, no effect at runtime though, because is not checked
+```
+** processing drivers/acpi **
+parsing44 files
+composing
+ * acpi_unlock_ac_dir when !CONFIG_ACPI | CONFIG_ACPI & !CONFIG_ACPI_AC | CONFIG_ACPI & CONFIG_ACPI_AC & !CONFIG_ACPI_PROCFS_POWER
+	acpi_unlock_ac_dir: (*struct proc_dir_entry) => *void		if CONFIG_ACPI & CONFIG_ACPI_AC & CONFIG_ACPI_PROCFS_POWER		at l/drivers/acpi/ac:0:0
+	acpi_unlock_ac_dir: (*struct proc_dir_entry) => void		if CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER		at l/drivers/acpi/cm_sbs:0:0
+ * acpi_unlock_battery_dir when !CONFIG_ACPI | CONFIG_ACPI & !CONFIG_ACPI_PROCFS_POWER | CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER & !CONFIG_ACPI_BATTERY
+	acpi_unlock_battery_dir: (*struct proc_dir_entry) => *void		if CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER & CONFIG_ACPI_BATTERY		at l/drivers/acpi/battery:0:0
+	acpi_unlock_battery_dir: (*struct proc_dir_entry) => void		if CONFIG_ACPI & CONFIG_ACPI_PROCFS_POWER		at l/drivers/acpi/cm_sbs:0:0
+total composition time: 476
+```
+
 
 ## extern inline (rerun)
 
