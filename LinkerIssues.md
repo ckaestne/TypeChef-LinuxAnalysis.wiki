@@ -5,15 +5,7 @@
 #need to investigate
 
 
-```
-** processing arch/x86/xen **
-parsing11 files
-composing
- * xen_init_irq_ops when !CONFIG_XEN
-	xen_init_irq_ops: (void) => void		if CONFIG_XEN		at l/arch/x86/xen/enlighten:0:0
-	xen_init_irq_ops: () => void		if CONFIG_XEN		at l/arch/x86/xen/irq:0:0
-total composition time: 213
-```
+
 
 
 
@@ -279,4 +271,15 @@ composing
  * usb_find_endpoint when !CONFIG_USB_GADGET | CONFIG_USB_GADGET & !CONFIG_USB_AUDIO | CONFIG_USB_GADGET & CONFIG_USB_AUDIO & !CONFIG_USB_CDC_COMPOSITE
 	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_AUDIO		at l/drivers/usb/gadget/audio:0:0
 	usb_find_endpoint: (**struct usb_descriptor_header, **struct usb_descriptor_header, *struct usb_endpoint_descriptor) => *struct usb_endpoint_descriptor		if CONFIG_USB_GADGET & CONFIG_USB_CDC_COMPOSITE		at l/drivers/usb/gadget/cdc2:0:0
+```
+
+function type normalization again
+```
+** processing arch/x86/xen **
+parsing11 files
+composing
+ * xen_init_irq_ops when !CONFIG_XEN
+	xen_init_irq_ops: (void) => void		if CONFIG_XEN		at l/arch/x86/xen/enlighten:0:0
+	xen_init_irq_ops: () => void		if CONFIG_XEN		at l/arch/x86/xen/irq:0:0
+total composition time: 213
 ```
