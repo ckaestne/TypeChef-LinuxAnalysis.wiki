@@ -631,3 +631,21 @@ total composition time: 105
 	WCTLbIsDuplicate: (*struct tagSCache, *struct tagS802_11Header) => signed int		if CONFIG_STAGING & CONFIG_VT6656		at l/drivers/staging/vt6656/wctl:0:0
 .
 ```
+
+
+need to investigate:
+```
+** processing fs/affs **
+parsing
+8 files
+composing
+ * affs_free_prealloc when !CONFIG_AFFS_FS
+	affs_free_prealloc: (*struct inode) => void		if CONFIG_AFFS_FS		at l/fs/affs/dir:0:0
+	affs_free_prealloc: (*struct inode) => void		if CONFIG_AFFS_FS		at l/fs/affs/file:0:0
+ * affs_truncate when !CONFIG_AFFS_FS
+	affs_truncate: (*struct inode) => void		if CONFIG_AFFS_FS		at l/fs/affs/dir:0:0
+	affs_truncate: (*struct inode) => void		if CONFIG_AFFS_FS		at l/fs/affs/file:0:0
+ * affs_file_fsync when !CONFIG_AFFS_FS
+	affs_file_fsync: (*struct file, *struct dentry, signed int) => signed int		if CONFIG_AFFS_FS		at l/fs/affs/dir:0:0
+	affs_file_fsync: (*struct file, *struct dentry, signed int) => signed int		if CONFIG_AFFS_FS		at l/fs/affs/file:0:0
+```
