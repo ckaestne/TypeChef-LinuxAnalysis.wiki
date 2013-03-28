@@ -228,7 +228,7 @@ composing
 total composition time: 940
 ```
 
-weak export, not implemented yet  (**BUG in TypeChef**, see bug #17):
+weak export, not implemented yet  ( **BUG in TypeChef**, see bug ckaestne/TypeChef#17):
 ```
 ** processing arch/x86/kernel **
 parsing76 files
