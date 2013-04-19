@@ -1,11 +1,10 @@
-method used (as pointer) but never defined within the kernel. can see method in symbol table (U), but cannot produce any compiler/linker errors
+unclear: 
 
 ```
-//Analyzing aac_command_thread
+//Analyzing acpi_numa_arch_fixup
 import not resolved
-(!def(CONFIG_SCSI_AACRAID)|!def(CONFIG_SCSI))
+(!def(CONFIG_ACPI_NUMA)|!def(CONFIG_ACPI))
   exports: 
   imports: 
-  * drivers/scsi/aacraid/commctrl: (def(CONFIG_SCSI_AACRAID)&def(CONFIG_SCSI)) [no export]
+  * drivers/acpi/numa: (def(CONFIG_ACPI)&def(CONFIG_ACPI_NUMA)) [no export]
 ```
-
