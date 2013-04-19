@@ -36,3 +36,13 @@ import not resolved
   * drivers/mtd/onenand/generic: (def(CONFIG_MTD)&def(CONFIG_MTD_PARTITIONS)&def(CONFIG_MTD_ONENAND_GENERIC))
   * drivers/mtd/onenand/onenand_sim: (def(CONFIG_MTD_ONENAND_SIM)&def(CONFIG_MTD))
 ```
+
+probably recognition problem with local variable:
+```
+//Analyzing af9005_rc_decode
+import not resolved
+  exports:
+  * drivers/media/dvb/dvb-usb/af9005-remote: (def(CONFIG_DVB_USB_AF9005_REMOTE)&def(CONFIG_DVB_CORE))
+  imports:
+  * drivers/media/dvb/dvb-usb/af9005: (def(CONFIG_DVB_USB_AF9005)&def(CONFIG_DVB_CORE)) [not matched]
+```
