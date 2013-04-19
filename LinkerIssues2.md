@@ -46,3 +46,12 @@ import not resolved
   imports:
   * drivers/media/dvb/dvb-usb/af9005: (def(CONFIG_DVB_USB_AF9005)&def(CONFIG_DVB_CORE)) [not matched]
 ```
+
+unclear, something dynamic:
+```
+//Analyzing alignment_check
+import not resolved
+  exports:
+  imports:
+  * arch/x86/kernel/traps: True [no export]
+```
