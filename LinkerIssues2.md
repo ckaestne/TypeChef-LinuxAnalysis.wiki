@@ -55,3 +55,8 @@ import not resolved
   imports:
   * arch/x86/kernel/traps: True [no export]
 ```
+
+extern intern problem: (actually an inline function)
+```
+//Analyzing add_10bit
+```
