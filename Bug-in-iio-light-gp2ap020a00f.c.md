@@ -9,7 +9,7 @@ presence condition `(!def(CONFIG_REGMAP)|(!def(CONFIG_VIRT_CPU_ACCOUNTING)&def(C
     drivers/iio/light/gp2ap020a00f.c:294:2: warning: excess elements in struct initializer [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:294:2: warning: (near initialization for ‘gp2ap020a00f_regmap_config’) [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:295:2: error: unknown field ‘val_bits’ specified in initializer
-drivers/iio/light/gp2ap020a00f.c:295:2: warning: excess elements in struct initializer [enabled by default]
+    drivers/iio/light/gp2ap020a00f.c:295:2: warning: excess elements in struct initializer [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:295:2: warning: (near initialization for ‘gp2ap020a00f_regmap_config’) [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:297:2: error: unknown field ‘max_register’ specified in initializer
     drivers/iio/light/gp2ap020a00f.c:297:2: warning: excess elements in struct initializer [enabled by default]
@@ -18,7 +18,7 @@ drivers/iio/light/gp2ap020a00f.c:295:2: warning: excess elements in struct initi
     drivers/iio/light/gp2ap020a00f.c:298:2: warning: excess elements in struct initializer [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:298:2: warning: (near initialization for ‘gp2ap020a00f_regmap_config’) [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:300:2: error: unknown field ‘volatile_reg’ specified in initializer
-drivers/iio/light/gp2ap020a00f.c:300:2: warning: excess elements in struct initializer [enabled by default]
+    drivers/iio/light/gp2ap020a00f.c:300:2: warning: excess elements in struct initializer [enabled by default]
     drivers/iio/light/gp2ap020a00f.c:300:2: warning: (near initialization for ‘gp2ap020a00f_regmap_config’) [enabled by default]
     drivers/iio/light/gp2ap020a00f.c: In function ‘gp2ap020a00f_probe’:
     drivers/iio/light/gp2ap020a00f.c:1517:2: error: implicit declaration of function ‘devm_regmap_init_i2c’ [-Werror=implicit-function-declaration]
@@ -4154,4 +4154,3 @@ CONFIG_AVERAGE=y
 CONFIG_CORDIC=y
 # CONFIG_DDR is not set
 CONFIG_ARCH_HAS_SG_CHAIN=y
-
